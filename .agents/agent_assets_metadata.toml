@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "atnpzswjsF-z5xSLt2YtB"
+uri = "file://artifacts/pixel-banking-mobile/assets/images/icon.png"
+type = "image"
+title = "generated_image"

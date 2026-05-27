@@ -1,1 +1,2 @@
 - [bcrypt-passlib compatibility](bcrypt-passlib-compat.md) — passlib 1.7 crashes with bcrypt 5.x; use bcrypt library directly instead.
+- [expo-mobile-api-setup](expo-mobile-api-setup.md) — Expo app uses a local `lib/api.ts` with a module-level tokenGetter (not @workspace/api-client-react); AuthProvider sets it via setTokenGetter.
