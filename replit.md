@@ -4,7 +4,7 @@ A modern, elegant UK digital banking app for The Pixel Banking Group — featuri
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 8080)
+- API server runs via workflow: `cd artifacts/api-server && uvicorn server.main:app --host 0.0.0.0 --port 8080 --reload`
 - `pnpm --filter @workspace/pixel-banking run dev` — run the frontend (port 23618)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
@@ -14,32 +14,37 @@ A modern, elegant UK digital banking app for The Pixel Banking Group — featuri
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
+- pnpm workspaces, Node.js 24, TypeScript 5.9 (frontend tooling only)
 - Frontend: React 19 + Vite, wouter (routing), TanStack Query, react-hook-form + zod, framer-motion, recharts, shadcn/ui
-- API: Express 5 (Node.js/TypeScript)
-- DB: PostgreSQL + Drizzle ORM
-- Auth: JWT (jsonwebtoken + bcryptjs), token stored as `pbg_token` in localStorage
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- API: **Python 3.11 + FastAPI + uvicorn** (hot-reload in dev)
+- DB: PostgreSQL + psycopg2-binary (direct SQL, no ORM)
+- Auth: JWT (python-jose), bcrypt (password hashing), token stored as `pbg_token` in localStorage
+- Validation: Pydantic v2
+- API codegen: Orval (from OpenAPI spec) — generates frontend hooks only
+- Build: esbuild (CJS bundle for frontend)
 
 ## Where things live
 
-- `lib/api-spec/openapi.yaml` — single source of truth for all API contracts
-- `lib/db/src/schema/` — database tables (users, accounts, transactions, savings goals, credit cards, payment reminders, notifications, referrals, bills, credit score)
-- `artifacts/api-server/src/routes/` — route handlers (auth, users, accounts, savings, credit-cards, payments, credit-score, notifications, referrals, bills)
-- `artifacts/api-server/src/middlewares/auth.ts` — JWT auth middleware
+- `lib/api-spec/openapi.yaml` — single source of truth for all API contracts (drives frontend codegen)
+- `lib/db/src/schema/` — database table definitions (Drizzle, for schema push only — not used at runtime)
+- `artifacts/api-server/server/` — **Python FastAPI backend**
+  - `main.py` — app entry point, middleware, router registration
+  - `auth.py` — JWT helpers (python-jose), bcrypt password utils
+  - `database.py` — psycopg2 connection pool, `query()` / `execute()` helpers
+  - `models.py` — Pydantic v2 request/response models
+  - `routers/` — per-domain route handlers (auth, users, accounts, savings, credit_cards, payments, credit_score, notifications, referrals, bills)
 - `artifacts/pixel-banking/src/` — React frontend (pages, components, hooks)
 - `lib/api-client-react/src/generated/` — auto-generated React Query hooks (do not edit)
 - `lib/api-zod/src/generated/` — auto-generated Zod schemas (do not edit)
 
 ## Architecture decisions
 
-- OpenAPI-first: all contracts defined in `openapi.yaml`, then codegen produces typed hooks and Zod schemas
+- OpenAPI-first: `openapi.yaml` drives frontend codegen (Orval); Python backend implements the same contract manually via Pydantic models
 - JWT auth stored in localStorage (`pbg_token`); custom fetch in `api-client-react` attaches it automatically
-- Drizzle ORM with Postgres; schema defined per-domain in separate files
-- All API routes protected by `requireAuth` middleware; public routes are `/api/auth/login`, `/api/auth/signup`, `/api/auth/logout`, `/api/healthz`
+- Python backend uses raw psycopg2 SQL (no ORM); schema lives in the Drizzle lib (for `db push` only)
+- All API routes protected by `get_current_user_id` FastAPI dependency; public routes: `/api/auth/login`, `/api/auth/signup`, `/api/auth/logout`, `/api/healthz`
 - Credit score computed dynamically from account/card data — not hard-coded
+- Use `bcrypt` library directly (not passlib) — passlib 1.7 is incompatible with bcrypt 5.x
 
 ## Product
 

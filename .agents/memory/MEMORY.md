@@ -1,0 +1,1 @@
+- [bcrypt-passlib compatibility](bcrypt-passlib-compat.md) — passlib 1.7 crashes with bcrypt 5.x; use bcrypt library directly instead.
