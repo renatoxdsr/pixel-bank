@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "The Pixel Banking Group"
+version = "1.0.0"
+id = "artifacts/pixel-banking"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23618
+
+[services.development]
+run = "pnpm --filter @workspace/pixel-banking run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/pixel-banking", "run", "build" ]
+publicDir = "artifacts/pixel-banking/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23618"
+BASE_PATH = "/"
