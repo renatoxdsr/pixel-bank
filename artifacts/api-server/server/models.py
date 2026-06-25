@@ -243,15 +243,28 @@ class BillRequestInput(BaseModel):
 
 class LoanApplication(BaseModel):
     id: int
-    applicantName: str
-    email: Optional[str] = None
-    loanAmount: float
-    purpose: Optional[str] = None
-    annualIncome: Optional[float] = None
+    customerId: Optional[str] = None
+    age: Optional[int] = None
+    region: Optional[str] = None
+    accountType: Optional[str] = None
+    tenureMonths: Optional[int] = None
+    monthlyIncome: Optional[float] = None
+    avgMonthlyBalance: Optional[float] = None
     creditScore: Optional[int] = None
-    employmentStatus: Optional[str] = None
+    numProducts: Optional[int] = None
+    hasCreditCard: Optional[bool] = None
+    hasCryptoWallet: Optional[bool] = None
+    usesMobileApp: Optional[bool] = None
+    customerServiceCalls: Optional[int] = None
+    missedPayments6m: Optional[int] = None
+    supportRating: Optional[float] = None
+    contractType: Optional[str] = None
+    monthlyFees: Optional[float] = None
+    digitalEngagementScore: Optional[int] = None
+    loanAmount: float
     loanTermMonths: Optional[int] = None
-    debtToIncome: Optional[float] = None
+    debtToIncomeRatio: Optional[float] = None
+    interestRate: Optional[float] = None
     loanRepaid: Optional[int] = None
     repaymentProbability: float
     predictedOutcome: str
