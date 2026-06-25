@@ -585,7 +585,7 @@ components:
 
     User:
       type: object
-      required: [id, firstName, lastName, email, address, nationality, createdAt]
+      required: [id, firstName, lastName, email, address, nationality, createdAt, role]
       properties:
         id:
           type: integer
@@ -607,6 +607,10 @@ components:
           type: ["string", "null"]
         referralCode:
           type: string
+        role:
+          type: string
+          enum: [customer, staff]
+          default: customer
         createdAt:
           type: string
           format: date-time

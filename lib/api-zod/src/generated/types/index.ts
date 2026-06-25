@@ -51,4 +51,5 @@ export * from './transaction';
 export * from './transactionStatus';
 export * from './transactionType';
 export * from './user';
+export * from './userRole';
 export * from './userUpdate';

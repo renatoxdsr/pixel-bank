@@ -37,6 +37,7 @@ class UserOut(BaseModel):
     phone: Optional[str] = None
     profilePhoto: Optional[str] = None
     referralCode: str
+    role: str = "customer"
     createdAt: datetime
 
     class Config:
@@ -238,3 +239,30 @@ class BillRequestInput(BaseModel):
     title: str
     totalAmount: float
     splitWith: List[str]
+
+
+class LoanApplication(BaseModel):
+    id: int
+    applicantName: str
+    email: Optional[str] = None
+    loanAmount: float
+    purpose: Optional[str] = None
+    annualIncome: Optional[float] = None
+    creditScore: Optional[int] = None
+    employmentStatus: Optional[str] = None
+    loanTermMonths: Optional[int] = None
+    debtToIncome: Optional[float] = None
+    loanRepaid: Optional[int] = None
+    repaymentProbability: float
+    predictedOutcome: str
+    status: str
+    appliedAt: datetime
+
+
+class LoanStats(BaseModel):
+    total: int
+    pending: int
+    likelyToRepay: int
+    highRisk: int
+    historicalRepaidRate: float
+    modelAccuracy: float

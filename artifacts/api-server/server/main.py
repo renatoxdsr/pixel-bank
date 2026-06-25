@@ -2,7 +2,7 @@ import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from server.routers import auth, users, accounts, savings, credit_cards, payments, credit_score, notifications, referrals, bills
+from server.routers import auth, users, accounts, savings, credit_cards, payments, credit_score, notifications, referrals, bills, staff
 
 app = FastAPI(title="Pixel Banking Group API", version="1.0.0")
 
@@ -24,6 +24,7 @@ app.include_router(credit_score.router)
 app.include_router(notifications.router)
 app.include_router(referrals.router)
 app.include_router(bills.router)
+app.include_router(staff.router)
 
 
 @app.get("/api/healthz")

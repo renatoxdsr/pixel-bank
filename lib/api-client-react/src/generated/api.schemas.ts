@@ -30,6 +30,14 @@ export interface SignupInput {
   documentPhoto?: string | null;
 }
 
+export type UserRole = typeof UserRole[keyof typeof UserRole];
+
+
+export const UserRole = {
+  customer: 'customer',
+  staff: 'staff',
+} as const;
+
 export interface User {
   id: number;
   firstName: string;
@@ -44,6 +52,7 @@ export interface User {
   /** @nullable */
   profilePhoto?: string | null;
   referralCode?: string;
+  role: UserRole;
   createdAt: string;
 }
 

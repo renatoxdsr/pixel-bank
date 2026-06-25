@@ -20,6 +20,7 @@ def _row_to_user(row: dict) -> UserOut:
         phone=row["phone"],
         profilePhoto=row["profile_photo"],
         referralCode=row["referral_code"],
+        role=row.get("role", "customer"),
         createdAt=row["created_at"],
     )
 

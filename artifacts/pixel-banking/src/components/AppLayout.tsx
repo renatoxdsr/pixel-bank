@@ -9,7 +9,8 @@ import {
   Bell, 
   User, 
   Receipt,
-  LogOut
+  LogOut,
+  Brain
 } from "lucide-react";
 import { useGetMe, useLogout } from "@workspace/api-client-react";
 import { Mascot } from "./Mascot";
@@ -38,6 +39,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
     setLocation("/login");
     return null;
   }
+
+  const isStaff = user.role === "staff";
 
   const handleLogout = () => {
     logout.mutate(undefined, {
@@ -76,9 +79,34 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               </Link>
             );
           })}
+
+          {/* Staff-only section */}
+          {isStaff && (
+            <div className="pt-3 mt-3 border-t border-gray-100">
+              <p className="px-3 pb-1.5 text-[10px] font-semibold text-gray-400 uppercase tracking-widest">Staff Portal</p>
+              <Link
+                href="/staff/loan-predictions"
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-colors ${
+                  location.startsWith("/staff")
+                    ? "bg-[#0A1628]/10 text-[#0A1628]"
+                    : "text-gray-600 hover:bg-gray-100"
+                }`}
+              >
+                <Brain className={`w-5 h-5 ${location.startsWith("/staff") ? "text-[#0A1628]" : "text-gray-400"}`} />
+                Loan Predictions
+                <span className="ml-auto text-[10px] font-semibold bg-[#0A1628] text-white rounded px-1.5 py-0.5">Staff</span>
+              </Link>
+            </div>
+          )}
         </nav>
         
         <div className="p-4 border-t border-gray-100">
+          {isStaff && (
+            <div className="mb-3 flex items-center gap-2 px-3 py-2 bg-[#0A1628]/5 rounded-lg border border-[#0A1628]/10">
+              <div className="w-2 h-2 rounded-full bg-green-500"></div>
+              <span className="text-xs font-medium text-[#0A1628]">Staff access</span>
+            </div>
+          )}
           <button 
             onClick={handleLogout}
             className="flex w-full items-center gap-3 px-3 py-2 text-gray-600 hover:bg-gray-100 rounded-lg font-medium transition-colors"
@@ -96,9 +124,16 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             <Mascot className="w-6 h-6 text-[#2563EB]" />
             <span className="font-bold text-[#0A1628]">Pixel Bank</span>
           </div>
-          <Link href="/notifications" className="relative p-2 text-gray-600">
-            <Bell className="w-5 h-5" />
-          </Link>
+          <div className="flex items-center gap-2">
+            {isStaff && (
+              <Link href="/staff/loan-predictions" className="p-2 text-[#0A1628]">
+                <Brain className="w-5 h-5" />
+              </Link>
+            )}
+            <Link href="/notifications" className="relative p-2 text-gray-600">
+              <Bell className="w-5 h-5" />
+            </Link>
+          </div>
         </header>
 
         <div className="flex-1 overflow-y-auto p-4 md:p-8">

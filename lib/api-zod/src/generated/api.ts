@@ -24,6 +24,8 @@ export const LoginBody = zod.object({
   "password": zod.string()
 })
 
+export const loginResponseUserRoleDefault = `customer`;
+
 export const LoginResponse = zod.object({
   "token": zod.string(),
   "user": zod.object({
@@ -37,6 +39,7 @@ export const LoginResponse = zod.object({
   "phone": zod.string().nullish(),
   "profilePhoto": zod.string().nullish(),
   "referralCode": zod.string().optional(),
+  "role": zod.enum(['customer', 'staff']).default(loginResponseUserRoleDefault),
   "createdAt": zod.coerce.date()
 })
 })
@@ -62,6 +65,8 @@ export const SignupBody = zod.object({
 /**
  * @summary Get current user
  */
+export const getMeResponseRoleDefault = `customer`;
+
 export const GetMeResponse = zod.object({
   "id": zod.number(),
   "firstName": zod.string(),
@@ -73,6 +78,7 @@ export const GetMeResponse = zod.object({
   "phone": zod.string().nullish(),
   "profilePhoto": zod.string().nullish(),
   "referralCode": zod.string().optional(),
+  "role": zod.enum(['customer', 'staff']).default(getMeResponseRoleDefault),
   "createdAt": zod.coerce.date()
 })
 
@@ -89,6 +95,8 @@ export const UpdateMeBody = zod.object({
   "profilePhoto": zod.string().nullish()
 })
 
+export const updateMeResponseRoleDefault = `customer`;
+
 export const UpdateMeResponse = zod.object({
   "id": zod.number(),
   "firstName": zod.string(),
@@ -100,6 +108,7 @@ export const UpdateMeResponse = zod.object({
   "phone": zod.string().nullish(),
   "profilePhoto": zod.string().nullish(),
   "referralCode": zod.string().optional(),
+  "role": zod.enum(['customer', 'staff']).default(updateMeResponseRoleDefault),
   "createdAt": zod.coerce.date()
 })
 

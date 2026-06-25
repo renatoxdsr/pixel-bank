@@ -5,6 +5,7 @@
  * Pixel Banking Group API
  * OpenAPI spec version: 0.1.0
  */
+import type { UserRole } from './userRole';
 
 export interface User {
   id: number;
@@ -20,5 +21,6 @@ export interface User {
   /** @nullable */
   profilePhoto?: string | null;
   referralCode?: string;
+  role: UserRole;
   createdAt: Date;
 }

@@ -18,6 +18,7 @@ import CreditScore from "@/pages/CreditScore";
 import Notifications from "@/pages/Notifications";
 import Profile from "@/pages/Profile";
 import BillSplit from "@/pages/BillSplit";
+import StaffLoanPredictions from "@/pages/StaffLoanPredictions";
 
 const queryClient = new QueryClient();
 
@@ -35,6 +36,7 @@ function ProtectedRoutes() {
         <Route path="/notifications" component={Notifications} />
         <Route path="/profile" component={Profile} />
         <Route path="/bill-split" component={BillSplit} />
+        <Route path="/staff/loan-predictions" component={StaffLoanPredictions} />
         <Route component={NotFound} />
       </Switch>
     </AppLayout>
