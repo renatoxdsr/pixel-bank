@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useGetMe, useLogout } from "@workspace/api-client-react";
 import { Mascot } from "./Mascot";
+import { ChatSupport } from "./ChatSupport";
 
 const navItems = [
   { name: "Dashboard", href: "/dashboard", icon: Home },
@@ -167,6 +168,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           );
         })}
       </nav>
+
+      {/* Floating chat support widget */}
+      <ChatSupport />
     </div>
   );
 }
